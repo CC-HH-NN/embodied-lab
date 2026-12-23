@@ -1,27 +1,30 @@
-# Embodied Research Lab
+# Embodied Lab
 
-这是一个以真实具身智能研究为驱动、由人和 Agent 共同维护的研究仓库。
+我的个人具身智能研究代码库，用于系统学习、论文复现、模型实验和 Benchmark 评测。
 
-当前阶段是 **Phase 0 — Bootstrap the Research Lab**。目标不是搭建完整框架，而是建立最小协作约定，选定第一个真实研究问题，并形成可执行的最小验证计划。
+我希望每次研究都留下有用的代码、知识和实验结果，让下一次研究更容易开始。未来看到一篇新的论文时，Agent 能够利用已有的代码、Benchmark、研究记录和计算资源，完成复现、评测、比较和结果整理。
 
-## 当前入口
+## 主要用途
 
-- [CONSTITUTION.md](CONSTITUTION.md)：研究系统的长期原则
-- [AGENTS.md](AGENTS.md)：项目级 Agent 协作规则
-- [ROADMAP.md](ROADMAP.md)：阶段目标和近期任务
-- [CONTEXT.md](CONTEXT.md)：当前状态、决定和停留位置
-- `research/`：跨项目的知识、证据和结论
-- `projects/`：独立研究项目及其代码、配置、实验记录
-- `shared/`：经过多次验证后提取的公共代码
-- `skills/`：从真实工作中沉淀的 Agent 能力
-- [research/meta/resource-inventory.md](research/meta/resource-inventory.md)：远程资源的最近盘点
+- 理解和复现新的具身智能论文。
+- 复用已有模型、代码和 Benchmark。
+- 在本地电脑和远程 GPU 上开展实验。
+- 比较不同方法，保存结构化结果并生成易读报告。
+- 将研究结论、有效代码和经验留在仓库中。
 
-## 新 Session 入口
+## 目录
 
-先阅读 `README.md`、`AGENTS.md` 和 `CONTEXT.md`；再根据任务读取宪章、路线图和相关项目或研究材料。无需每次遍历整个仓库。开始修改代码或运行实验前，先确认当前状态和已有改动。
+| 路径 | 用途 |
+| --- | --- |
+| `projects/` | 论文复现、模型实现和实验 |
+| `research/` | 论文笔记、技术理解和研究结论 |
+| `shared/` | 已在多个项目中验证的公共代码 |
+| `skills/` | 已验证的 Agent 工作流程 |
 
-## 运行原则
+## 当前状态
 
-先从一个真实研究问题开始。只有在多个项目中出现稳定重复的需求后，才抽象公共模块、统一接口或新增复杂基础设施。
+项目仍处于初始化阶段，尚未开始第一个正式研究项目。
 
-研究结论需要能够追溯到论文、官方代码、实验记录或明确的推导。公司 GPU 上的数据、代码和产物遵守公司授权与安全规定，不默认同步到个人 GitHub。
+开始新的 Session 时，先读 [AGENTS.md](AGENTS.md) 和 [CONTEXT.md](CONTEXT.md)，再根据任务读取相关项目、研究记录和路线图。
+
+长期原则见 [CONSTITUTION.md](CONSTITUTION.md)，近期研究方向见 [ROADMAP.md](ROADMAP.md)。

@@ -1,7 +1,7 @@
 # Skills
 
-只沉淀经过真实任务验证、能稳定改善研究流程的 Agent Skills。Skill 先作为候选流程验证，重复有效后再视为稳定能力。
+这里只放经过实际任务验证、能够稳定改善研究流程的 Agent Skill。一次性流程先留在项目记录中。
 
 当前 Skill：
 
-- [`repository-distillation/`](repository-distillation/)：审查并精简 Repository，同时保护研究证据、可复现性和上下文边界。
+- [`repository-distillation/`](repository-distillation/)：在保护研究依据和可复现性的前提下精简仓库。

@@ -19,7 +19,7 @@
 | `projects/` | 论文复现、模型实现和实验 |
 | `research/` | 论文笔记、技术理解和研究结论 |
 | `shared/` | 已在多个项目中验证的公共代码 |
-| `skills/` | 已验证的 Agent 工作流程 |
+| `.agents/skills/` | 已验证的 Agent 工作流程 |
 
 ## 当前状态
 

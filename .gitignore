@@ -26,3 +26,6 @@ mlruns/
 
 # OS files
 Thumbs.db
+
+# Machine-specific resource inventory
+resources/inventory.local.md

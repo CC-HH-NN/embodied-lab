@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+# Keep common source and documentation formats normalized as text.
+*.md text
+*.py text
+*.ps1 text
+*.sh text
+*.json text
+*.yaml text
+*.yml text
+*.toml text

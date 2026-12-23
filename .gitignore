@@ -20,5 +20,9 @@ mlruns/
 .idea/
 .DS_Store
 
+# Obsidian machine-specific workspace state
+.obsidian/workspace.json
+.obsidian/workspaces.json
+
 # OS files
 Thumbs.db

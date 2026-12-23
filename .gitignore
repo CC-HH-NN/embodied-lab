@@ -1,0 +1,24 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Experiment outputs
+runs/
+outputs/
+checkpoints/
+wandb/
+mlruns/
+*.ckpt
+*.pt
+*.pth
+
+# Local and secret configuration
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+
+# OS files
+Thumbs.db

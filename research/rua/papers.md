@@ -6,7 +6,7 @@
 
 ## 结论先行
 
-- **Fast-RUA 已确认。** 论文为 *Fast-RUA: Post-Training a Real-Time Robot-Use Agent*，arXiv:2612.06021，当前核验版本 v3，2026 年 12 月 3 日首发、12 月 9 日更新。它是“3D 工具 + concise SFT + 仿真 RL + 本地实时部署”的完整开放模型 RUA，当前最适合作为本项目首个代码级复现对象。
+- **Fast-RUA 已确认。** 论文为 *Fast-RUA: Post-Training a Real-Time Robot-Use Agent*，arXiv:2612.06021，当前核验版本 v3，2026 年 12 月 3 日首发、12 月 9 日更新。它是“3D 工具 + concise SFT + 仿真 RL + 本地实时部署”的完整开放模型 RUA。早期调研曾将它列为候选代码级复现对象，但当前尚未确定第一个项目。
 - **PEAR 已确认。** arXiv:2611.18562，论文为 *Training Reasoning Models in Simulation to Natively Use Real Robots*。它是“无 harness、无外部工具、原生输出末端位姿”的 tool-free RUA agentic RL 基线。
 - **SPAR 已确认。** arXiv:2612.22941，2026 年 12 月 14 日投稿。它把 embodied continual pre-training、多任务多模态 SFT、多轮 agentic RL 和实时部署串成完整 pipeline，属于 native RUA / System 1 路线。
 - **截至 2026 年 12 月 15 日，不能只比较 PEAR、Fast-RUA、SPAR。** 12 月 14 日新增的 AtomHarness、FlashRUA、PRIORA、Bayesian-RUA、Uni-StereoX、Emerge-ICL、Emerge-Harness 等工作，分别改变了调用频率、动作先验、空间状态、不确定性、上下文和技能专家的设计。
@@ -18,7 +18,7 @@
 - **关键边界**：无外部 harness、无感知工具、无技能库、无 demonstrations；模型本身承担观察、推理、动作和恢复。
 - **报告结果**：LIBERO 1.6% → 74.4%；LIBERO-Pro 新任务 57.4%，而 π₀.₅ 为 0.75%；双臂真机 60%，基础模型 0%；训练成本约 50,000 H100-equivalent GPU-hours。
 - **研究位置**：tool-free native RUA + agentic RL。它回答“能否把 computer-use 式 RL 迁移到机器人”，不回答“怎样用最小成本部署”。
-- **本项目用途**：作为原生 RUA 的概念基线和后续训练对照；不适合作为第一复现对象，原因是训练预算很大且缺少完整低成本入口。
+- **学习价值**：作为原生 RUA 的概念基线和后续训练对照；不适合作为低成本的早期复现候选，原因是训练预算很大且缺少完整低成本入口。
 
 ## Fast-RUA
 
@@ -28,7 +28,7 @@
 - **报告结果**：LIBERO 在约 10 小时、30 次 RL updates 后达到 88.76%；RoboLab base 20.0%，SFT 42.1%，加入 LIBERO RL 后 50.8%；支持长时程真实任务的 zero-shot real-time 使用。
 - **公开资产**：27B-RL、27B-Real、27B-SFT、9B-SFT、4B-SFT、Qwen4-35B-A3B-SFT、Action SFT/Action-Reasoning/VQA 数据，以及 SFT、RL、serving、harness 代码；覆盖 LIBERO、LIBERO-PRO、RoboLab、RoboCasa、RoboTwin 2.0、RoboDojo 等。
 - **研究位置**：tool-augmented RUA + concise post-training + deployment optimization。
-- **本项目用途**：首个复现对象。先做 4B/9B inference、harness 审计、工具调用日志和 LIBERO 小任务，再决定是否做小规模 SFT/RL。
+- **早期调研建议**：如果后续选择 Fast-RUA，可先做 4B/9B inference、harness 审计、工具调用日志和 LIBERO 小任务，再决定是否做小规模 SFT/RL。
 
 ## SPAR
 
@@ -38,7 +38,7 @@
 - **数据/训练**：约 500K 条真实机器人轨迹、7 个硬件平台、约 16B unique robot tokens、7 个仿真套件；Qwen3.5-9B 起点，约 45B embodied CPT joint tokens、278K context Co-SFT、KL-regularized multi-turn RL、FDPO。
 - **报告结果**：SPAR-9B 在 LIBERO zero-CoT Fast 99.55%、Think 99.15%，LIBERO-Plus 89.71%，OOD LIBERO-Pro 80.25%；full dual-arm RoboDojo 12.27%，24/54 tasks 非零；SPAR-27B RoboDojo 16.20%，26/54 tasks 非零；RTX 5090D 上 92 ms/step、超过 10 Hz。
 - **研究位置**：native RUA / System 1。它不是以外部工具为中心的 runtime harness，而是把空间控制能力内化进模型。
-- **本项目用途**：用于理解“RUA 能力如何从 System 2 蒸馏到高速控制”，暂不作为 A100 首轮复现目标。
+- **学习价值**：用于理解“RUA 能力如何从 System 2 蒸馏到高速控制”；不适合作为当前阶段的低成本复现候选。
 
 ## Phycoder 与 TurboRUA：PEAR 的两个重要反向对照
 
@@ -97,9 +97,11 @@
 | Native real-time control | SPAR | 如何把高层 RUA 能力内化为高速 System 1 |
 | Evaluation/safety | RoboDojo、LIBERO-Pro、memory controlled eval | 如何控制观测、预算、延迟、失败重试和隐藏 privileged input |
 
-## 对本项目的排序
+## 早期候选学习顺序
 
-1. **Fast-RUA**：首个代码级入口，做 4B/9B inference、harness/tool audit 和小任务评测。
+以下排序来自早期调研，只用于比较不同工作的学习价值，不代表已确定的项目顺序。
+
+1. **Fast-RUA**：可作为代码级入口，做 4B/9B inference、harness/tool audit 和小任务评测。
 2. **AtomHarness + FlashRUA**：在同一任务上做调用频率、action queue、局部监控和 token 成本消融。
 3. **Bayesian-RUA + Uni-StereoX/VGMP**：研究空间状态、校准误差和不确定性，避免只在干净仿真中测工具。
 4. **Emerge-ICL/PRIORA**：研究 VLA 动作先验、上下文和修复。

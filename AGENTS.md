@@ -30,6 +30,15 @@
 - 保持单一事实来源；移动或重命名文件时同步检查引用和链接。正文使用自然中文，路径、代码和必要的专业术语保留原有写法。
 - 使用 `pathlib`、环境变量或项目配置，不写死 Windows、macOS 或 Linux 的绝对路径。保持 Markdown 标题、空行、列表和代码路径的基本格式。
 - 尊重上游项目及工具自身的命名约定，不为形式统一而重命名或重构上游源码。
+- Long tasks use detached tmux. Do not treat session existence as success. Wait for the task-specific health marker (for example listening/ready, completion marker, or passing test), confirm the main process is alive and the initial log has no traceback, error, or OOM, and only then stop polling and report the session and logs. If health checks fail, keep diagnosing and fixing.
+
+## 文档与状态
+
+- `benchmarks/RUNBOOK.md` 是 Benchmark 当前状态的唯一入口；详细报告是证据，不重复维护当前状态。
+- 每个 Benchmark 只保留一个主报告。安装重试、镜像切换和失败修复追加日期小节，不创建 `final`、`retry2` 或临时状态文件。
+- 每条状态必须带最后观察时间，并区分“已验证”“最后观察”“未验证”；无法重新连接远端时不得把历史状态写成实时状态。
+- `CONTEXT.md` 只记录项目级进度、关键决定和下一步；机器事实放 `resources/`，Benchmark 证据放 `benchmarks/reports/`，正式实验结果放对应项目。
+- 删除、移动或合并历史证据前先做审查并保留可追溯来源；精简优先通过减少重复入口和更新索引完成。
 
 ## 实验与资源
 

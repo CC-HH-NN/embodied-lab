@@ -1,18 +1,27 @@
 # Embodied Lab
 
-我的个人具身智能研究实验室，用于学习、复现和探索已有工作，并逐步开展自己的研究。
-
-通过论文阅读、源码学习和实际实验，持续积累知识、代码与研究经验。人与 Agent 共同参与这一过程，让下一次研究能够利用此前的成果，而不必从头开始。
+具身智能研究实验室，用于学习、复现和开展可重复的仿真与模型实验。
 
 ## 目录
 
 | 路径 | 用途 |
 | --- | --- |
-| `projects/` | 项目学习、代码复现与实验 |
-| `research/` | 论文笔记、技术理解与研究结论 |
-| `shared/` | 经过验证的可复用代码 |
-| `resources/` | 计算资源、环境与权限 |
-| `.agents/skills/` | 经过验证的 Agent 工作方法 |
+| `projects/` | 项目源码、配置、复现和正式实验 |
+| `research/` | 论文笔记、技术理解和跨项目研究结论 |
+| [`benchmarks/`](benchmarks/README.md) | 共享 Benchmark 的部署、验收和运行记录 |
+| `shared/` | 经过验证且确有跨项目复用价值的代码 |
+| `resources/` | 计算资源、环境、网络和权限事实 |
+| `.agents/skills/` | 经过实践验证的 Agent 工作方法 |
+
+Benchmark 的详细状态和运行记录保留在本地；公开目录约定见 [`benchmarks/README.md`](benchmarks/README.md)，不要从历史报告标题推断实时状态。
+
+## GitHub 同步
+
+- 远程仓库：`https://github.com/CC-HH-NN/embodied-lab`
+- 默认分支：`main`；仓库按公开发布维护。
+- 本地修改先检查 `git status`、差异和必要验证；只有用户明确要求时才执行 `git push`。
+- 推送前确认没有凭证、原始日志、大型数据、模型权重、checkpoint 或机器专用临时文件。
+- `resources/access.local.md` 和 `resources/inventory.local.md` 只记录非敏感事实，不能包含任何凭证内容。
 
 ## 研究与协作
 

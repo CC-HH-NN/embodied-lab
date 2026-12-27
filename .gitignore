@@ -9,6 +9,8 @@ outputs/
 checkpoints/
 wandb/
 mlruns/
+logs/
+*.log
 *.ckpt
 *.pt
 *.pth
@@ -16,9 +18,81 @@ mlruns/
 # Local and secret configuration
 .env
 .env.*
+*.local.*
+resources/*.local.*
+.env/
+.venv/
+venv/
+env/
+.venvs/
+.netrc
+.npmrc
+.pypirc
+.aws/
+.ssh/
+*.pem
+*.key
+secrets/
+credentials/
 .vscode/
 .idea/
 .DS_Store
+
+# Caches, generated files, and local runtimes
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+runtime/
+tmp/
+build/
+dist/
+site/
+coverage/
+*.egg-info/
+
+# Datasets, assets, downloads, archives, and binary artifacts
+datasets/
+assets/
+weights/
+artifacts/
+downloads/
+download/
+source-cache/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.tar.bz2
+*.7z
+*.rar
+*.whl
+*.bin
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.parquet
+*.sqlite
+*.db
+
+# External or vendored source clones
+upstream/
+vendor/
+third_party/
+external/
+
+# Private machine-specific benchmark and project records
+benchmarks/RUNBOOK.md
+benchmarks/reports/
+benchmarks/scripts/
+projects/amphionlive/README.md
+projects/amphionlive/PLAN.md
+projects/amphionlive/*.sh
+projects/amphionlive/*.py
 
 # Obsidian machine-specific workspace state
 .obsidian/workspace.json
@@ -26,6 +100,3 @@ mlruns/
 
 # OS files
 Thumbs.db
-
-# Machine-specific resource inventory
-resources/inventory.local.md

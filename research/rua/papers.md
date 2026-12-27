@@ -6,7 +6,7 @@
 
 ## 结论先行
 
-- **Fast-RUA 已确认。** 论文为 *Fast-RUA: Post-Training a Real-Time Robot-Use Agent*，arXiv:2612.06021，当前核验版本 v3，2026 年 12 月 3 日首发、12 月 9 日更新。它是“3D 工具 + concise SFT + 仿真 RL + 本地实时部署”的完整开放模型 RUA。早期调研曾将它列为候选代码级复现对象，但当前尚未确定第一个项目。
+- **Fast-RUA 已确认。** 论文为 *Fast-RUA: Post-Training a Real-Time Robot-Use Agent*，arXiv:2612.06021，当前核验版本 v3，2026 年 12 月 3 日首发、12 月 9 日更新。它是“3D 工具 + concise SFT + 仿真 RL + 本地实时部署”的完整开放模型 RUA。早期调研将它列为候选代码级复现对象，当前已作为 AmphionLive × Fast-RUA 项目的系统复现入口。
 - **PEAR 已确认。** arXiv:2611.18562，论文为 *Training Reasoning Models in Simulation to Natively Use Real Robots*。它是“无 harness、无外部工具、原生输出末端位姿”的 tool-free RUA agentic RL 基线。
 - **SPAR 已确认。** arXiv:2612.22941，2026 年 12 月 14 日投稿。它把 embodied continual pre-training、多任务多模态 SFT、多轮 agentic RL 和实时部署串成完整 pipeline，属于 native RUA / System 1 路线。
 - **截至 2026 年 12 月 15 日，不能只比较 PEAR、Fast-RUA、SPAR。** 12 月 14 日新增的 AtomHarness、FlashRUA、PRIORA、Bayesian-RUA、Uni-StereoX、Emerge-ICL、Emerge-Harness 等工作，分别改变了调用频率、动作先验、空间状态、不确定性、上下文和技能专家的设计。

@@ -1,11 +1,11 @@
 # 当前状态
 
-更新时间：2026-12-26
+最后记录：2026-12-27。以下内容是交接摘要，不代表实时验证。
 
-Embodied Lab 已建立 `projects/`、`research/`、`benchmarks/`、`shared/` 和 `resources/` 的基础结构。`projects/openrua/` 已完成最小静态核查；首个全双工具身项目 `projects/amphionlive/` 已登记，AmphionLive 上游源码已固定到提交 `81cb554eac734f47f0b5236f49af46a12a375551`，项目软件栈和前端合约检查已通过。主机、目录、权限和动态环境事实留在本地资源记录中，不在公开状态文件重复；当前只缺三组模型权重，以及后续 Node/pnpm/Rust、Fast-RUA/SAM3/LIBERO-PRO 资产。
+AmphionLive × Fast-RUA 是当前首个复现项目。项目源码版本、软件栈和前端合约已完成基础核对；仿真 Harness、控制链路和若干语音服务检查已完成阶段性验收。详细实验记录和机器专属事实保留在本机资源与项目记录中。
 
-仿真实验台的当前状态、环境路径和详细证据保留在本地 Benchmark 记录中；这些记录包含机器专属信息，不纳入公开发布。本仓库只公开 [Benchmark 目录约定](benchmarks/README.md) 和可复用的研究说明。
+当前已从 ModelScope 下载并验证 Fast-RUA-27B-RL（11/11）、DFlash2（6/6）和 SAM3（13/13）文件。独立 serving 与 SAM3 环境仍在 tmux 安装；serving 环境受 FlashInfer wheel 的 GitHub Release 超时影响，按 5 分钟间隔重试。GPU 模型服务尚未启动。任务事件消费者和模型驱动 LIBERO-PRO 成功回合仍未完成。证据见 AmphionLive 报告 `model-serving-assets-2026-12-27.md`。
 
-当前已知进度：RoboTwin 2.0 环境安装和 `pip check` 已通过；LIBERO 三套环境依赖和 `pip check` 已通过，LIBERO 导入预检已通过，PRO/Plus 修复后导入仍需补记；ManiSkill 3 和 RoboDojo 处于最后已知的后台安装阶段。
+下一步先补齐上述阻塞项的最小验证，再决定是否扩展 Benchmark 或开展正式评测。资源、资产、GPU 运行和环境变更仍按授权范围单独确认。
 
-下一步只处理 Benchmark 的阻塞或未完成验收，不重复启动同一 Benchmark 的安装。资产、数据集、checkpoint、GPU smoke test、系统级修改和容器权限调整必须单独确认。
+详细状态入口：[AmphionLive 项目说明](projects/amphionlive/README.md)、[项目计划](projects/amphionlive/PLAN.md)和 [Benchmark 目录约定](benchmarks/README.md)。

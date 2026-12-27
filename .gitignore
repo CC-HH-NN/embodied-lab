@@ -18,10 +18,10 @@ logs/
 # Local and secret configuration
 .env
 .env.*
+!.env.example
+.venv/
 *.local.*
 resources/*.local.*
-.env/
-.venv/
 venv/
 env/
 .venvs/
@@ -85,14 +85,28 @@ vendor/
 third_party/
 external/
 
-# Private machine-specific benchmark and project records
+# Private machine-specific benchmark records
 benchmarks/RUNBOOK.md
 benchmarks/reports/
-benchmarks/scripts/
-projects/amphionlive/README.md
-projects/amphionlive/PLAN.md
-projects/amphionlive/*.sh
-projects/amphionlive/*.py
+benchmarks/scripts/robotwin-2.0-install-env-5090.sh
+
+# Project-local scripts with machine paths or private runtime state
+projects/amphionlive/harness-env.sh
+projects/amphionlive/download-amphion-checkpoints.sh
+projects/amphionlive/finalize-fast-rua-libero.sh
+projects/amphionlive/resume-fast-rua-libero.sh
+projects/amphionlive/run-amphion-service-gpu6.sh
+projects/amphionlive/run-amphion-service-validation.sh
+projects/amphionlive/setup-fast-rua-libero.sh
+projects/amphionlive/validate-amphion-checkpoints.sh
+projects/amphionlive/smoke_harness_libero.py
+projects/amphionlive/reports/
+projects/amphionlive/tools/amphion_fastrua_browser_bridge.py
+projects/amphionlive/tools/download_fast_rua_assets.sh
+projects/amphionlive/tools/install_fastrua_dependencies.sh
+projects/amphionlive/tools/run_amphion_fastrua_browser_bridge.sh
+projects/amphionlive/tools/run_libero_no_voice_control_smoke.sh
+projects/amphionlive/tools/run_libero_no_voice_smoke.sh
 
 # Obsidian machine-specific workspace state
 .obsidian/workspace.json
